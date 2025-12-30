@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>你喝的无糖奶茶真的健康吗</title>
+    <style>
+        /* 橡皮擦效果样式 */
+        .eraser-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        #eraser-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            z-index: 2;
+        }
+        
+        .eraser-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            color: #795548;
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .eraser-hint {
+            text-align: center;
+            color: #8b572a;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>奶茶健康指南</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#facts" class="nav-link">真相揭秘</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#health" class="nav-link">标准漏洞</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#tips" class="nav-link">健康建议</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main>
+        <!-- 首页横幅 -->
+        <section id="home" class="hero">
+            <div class="hero-background">
+                <img src="img/milk-tea-1.png" alt="奶茶图片1" class="floating-image floating-image-1">
+                <img src="img/milk-tea-2.png" alt="奶茶图片2" class="floating-image floating-image-2">
+                <img src="img/milk-tea-3.png" alt="奶茶图片3" class="floating-image floating-image-3">
+            </div>
+            <div class="hero-container">
+                <!-- 顶部标题板块 - 中间最上方 -->
+                <div class="hero-header">
+                    <h1>你喝的无糖奶茶真的健康吗？</h1>
+                    <p class="hero-subtitle">揭开无糖奶茶背后的健康真相</p>
+                    <button class="cta-button" onclick="window.location.href='shichang(1).html'">
+                        <span>查看市场趋势</span>
+                        <div class="button-arrow">→</div>
+                    </button>
+                </div>
+                
+                <!-- 内容文本 - 方框外面的正下方 -->
+                <div class="hero-text">
+                    <p>当在消费升级与健康意识觉醒的双重驱动下，奶茶行业迎来"无糖化"转型浪潮，低糖、无糖奶茶成为年轻消费群体的首选。据调研数据显示，69%的消费者在购买奶茶时会主动选择低糖或无糖款式，反映出大众对健康饮品的迫切需求；但认知层面却存在显著偏差，50%的消费者错误将"无糖奶茶"等同于"完全不含糖"，这种认知错位也让无糖奶茶的健康性备受争议。</p>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+            </div>
+        </section>
+        
+        <!-- 真相揭秘部分 -->
+        <section id="facts" class="facts-section">
+            <div class="container">
+                <h2>无糖奶茶的真相</h2>
+                <p class="hero-subtitle">主流品牌无糖奶茶成分实测</p>
+                <div class="facts-grid">
+                    <div class="fact-card" data-fact="1">
+                        <div class="fact-icon">🍬</div>
+                        <h3>隐藏的糖分</h3>
+                        <p>即使选择无糖，奶茶中的珍珠、布丁等配料仍含有大量糖分</p>
+                        <button class="learn-more" onclick="window.location.href='tangfen.html'">了解更多</button>
+                        <div class="fact-details" id="fact-details-1">
+                            <p>珍珠、椰果等配料在制作过程中会添加糖浆，即使奶茶本身无糖，这些配料也会带来额外的糖分摄入。</p>
+                        </div>
+                    </div>
+                    <div class="fact-card" data-fact="2">
+                        <div class="fact-icon">☕</div>
+                        <h3>咖啡因含量</h3>
+                        <p>奶茶中的咖啡因含量不容忽视，可能影响睡眠</p>
+                        <button class="learn-more" onclick="window.location.href='coffee(1).html'">了解更多</button>
+                        <div class="fact-details" id="fact-details-2">
+                            <p>一杯奶茶的咖啡因含量可能相当于1-2杯咖啡，过量摄入可能导致心悸、失眠等问题。</p>
+                        </div>
+                    </div>
+                    <div class="fact-card" data-fact="3">
+                        <div class="fact-icon">🥩</div>
+                        <h3>脂肪含量分析</h3>
+                        <p>奶精和奶油等成分使部分奶茶脂肪含量超标</p>
+                        <button class="learn-more" onclick="window.location.href='zhifang.html'">了解更多</button>
+                        <div class="fact-details" id="fact-details-3">
+                            <p>奶精、奶油等成分会增加奶茶的脂肪含量，部分奶茶的脂肪含量相当于2-3勺食用油，长期饮用可能增加肥胖和心血管疾病风险。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 健康影响部分 -->
+        <section id="health" class="health-section">
+            <div class="container">
+                <h2>行业标准漏洞</h2>
+                <p class="hero-subtitle">揭示现制奶茶行业监管盲区与消费者权益保护</p>
+                <div class="market-chart-container" style="margin: 0 auto;">
+                    <div class="eraser-container">
+                        <div class="eraser-content">
+                            <p>上海消保委对<span style="color: #D35400; font-weight: bold;">27家</span>奶茶铺的调研显示，仅<span style="color: #D35400; font-weight: bold;">1家</span>标注“老人、儿童、孕妇不建议饮用”的禁忌提示，<span style="color: #D35400; font-weight: bold;">2600余份</span>消费者问卷中仅<span style="color: #D35400; font-weight: bold;">11%</span>知晓奶茶含咖啡因，<span style="color: #E67E22; font-weight: bold;">配料信息不透明</span>、<span style="color: #E67E22; font-weight: bold;">禁忌提醒缺失</span>的问题普遍存在，甚至触碰食品信息公示的<span style="color: #D35400; font-weight: bold;">法规红线</span>。同时，现制奶茶行业<span style="color: #D35400; font-weight: bold;">无统一的糖分标注与限值标准</span>，“无糖”奶茶实测含糖量<span style="color: #D35400; font-weight: bold;">远超预包装饮料国标</span>，各品牌对甜度的定义与添加量差异显著，形成了<span style="color: #E67E22; font-weight: bold;">“概念营销”</span>的灰色空间。</p>
+                            <p>这一系列漏洞暴露出我国现制饮品行业<span style="color: #D35400; font-weight: bold;">监管体系的滞后性</span>。既缺乏针对<span style="color: #3E2723; font-weight: bold;">糖分、咖啡因</span>等<span style="color: #3E2723; font-weight: bold;">核心健康指标</span>的专项限值标准，也未建立统一的<span style="color: #3E2723; font-weight: bold;">成分标注与风险提示规范</span>。从长远来看，急于国家层面出台<span style="color: #8D6E63; font-weight: bold;">现制饮品专项标准</span>，明确<span style="color: #8D6E63; font-weight: bold;">成分标注、健康限值、风险提示</span>等核心要求，同时推动监管部门与行业协会联动，通过<span style="color: #8D6E63; font-weight: bold;">常态化抽检、企业信用评级</span>等方式，倒逼品牌落实<span style="color: #8D6E63; font-weight: bold;">信息透明化与产品健康化</span>，让奶茶行业的“无糖化”转型从营销概念真正走向<span style="color: #8D6E63; font-weight: bold;">品质升级</span>，实现消费者健康权益保障与行业可持续发展的双赢。</p>
+                        </div>
+                        <canvas id="eraser-canvas"></canvas>
+                    </div>
+                </div>
+                <div class="eraser-hint">可拖动手动擦除</div>
+            </div>
+        </section>
+
+        <!-- 健康建议部分 -->
+        <section id="tips" class="tips-section">
+            <div class="container">
+                <h2>健康饮用建议</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>关注配料成分</h3>
+                        <p>选择无糖奶茶时，可主动关注配料表与成分检测信息，了解含糖量、咖啡因等核心指标。</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>特殊人群注意</h3>
+                        <p>孕妇、儿童、糖尿病患者等特殊人群需谨慎饮用，必要时咨询专业人士。</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>适量饮用平衡</h3>
+                        <p>建议适量饮用，平衡味蕾需求与健康保障，避免过量摄入影响身体健康。</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>理性查看无糖</h3>
+                        <p>理性查看"无糖"概念，避免盲目跟风，愿每一口奶茶都能喝得明白、喝得安心～</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy> 2026 奶茶健康指南 - 关注健康，理性饮用</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
